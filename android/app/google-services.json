@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974705414256",
+    "project_id": "travel-app-cd206",
+    "storage_bucket": "travel-app-cd206.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974705414256:android:6d63ea36335ccf590ce4b5",
+        "android_client_info": {
+          "package_name": "com.example.guide_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUiuZGWnixgGvPCb3QnWYauDoHu03llUE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

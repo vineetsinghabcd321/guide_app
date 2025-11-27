@@ -1,0 +1,70 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+def flutterVersionCode = project.hasProperty('flutter.versionCode') ? project.property('flutter.versionCode') : '1'
+def flutterVersionName = project.hasProperty('flutter.versionName') ? project.property('flutter.versionName') : '1.0'
+
+android {
+    
+    compileSdkVersion flutter.compileSdkVersion
+    // Specify namespace required by newer Android Gradle Plugin versions
+    namespace "com.example.guide_app"
+    ndkVersion "27.0.12077973"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId "com.example.guide_app"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true
+    }
+
+    /*signingConfig {
+        debug {
+            keyAlias 'myapp '
+            keyPassword 'android'
+            storeFile file('upload-keystore.jks')
+            storePassword 'android'
+
+        }
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig signingConfigs.debug
+        }
+    }*/
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:31.5.0')
+    // Use an explicit analytics artifact version to avoid empty-version resolution
+    implementation 'com.google.firebase:firebase-analytics-ktx:21.4.0'
+    // kotlin stdlib is provided by the kotlin plugin; remove explicit kotlin-stdlib dependency
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+
+}
